@@ -4,4 +4,4 @@ dist
 .env.local
 *.local
 tests
-
+*.env
