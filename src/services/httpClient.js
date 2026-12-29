@@ -1,5 +1,4 @@
-export const API_BASE_URL =
-  (typeof import.meta !== "undefined" && import.meta.env?.VITE_API_URL) || "/api";
+export const API_BASE_URL = "https://controlgastosbackend.onrender.com";
 
 export const MOCKS_ENABLED =
   typeof import.meta !== "undefined" &&

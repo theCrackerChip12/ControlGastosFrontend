@@ -115,8 +115,8 @@ export function normalizeDraftExpense(input, id) {
     fecha: normalizeDateISO(input.fecha),
     descripcion: String(input.descripcion ?? "").trim(),
     precio: pricing.finalPrice,
-    categoria: Number(input.categoria) || 1,
-    unidad: hasUnits ? Number(input.unidad) || 1 : null,
+    id_categoria: Number(input.categoria) || 1,
+    id_unidad: hasUnits ? Number(input.unidad) || 1 : null,
     costo_unidad: hasUnits ? roundMoney(parsedUnitCost) : null,
     cantidad_unidad: hasUnits ? parsedUnitQty : null,
     priceAdjustedByUnits: pricing.hasContradiction,
@@ -162,12 +162,12 @@ export function buildBatchPayload(draftItems = []) {
         fecha: normalizeDateISO(item.fecha),
         descripcion: String(item.descripcion ?? "").trim(),
         precio: roundMoney(item.precio),
-        categoria: Number(item.categoria) || 1,
+        id_categoria: Number(item.id_categoria) || 1,
       };
       if (item.costo_unidad && item.cantidad_unidad) {
         record.costo_unidad = roundMoney(item.costo_unidad);
         record.cantidad_unidad = Number(item.cantidad_unidad);
-        record.unidad = Number(item.unidad) || 1;
+        record.id_unidad = Number(item.id_unidad) || 1;
       }
       return record;
     }),

@@ -32,7 +32,7 @@ export function AuthPage() {
     if (!correo.trim() || !EMAIL_REGEX.test(correo.trim())) {
       return "Ingresa un correo electrónico válido.";
     }
-    if (!contrasenia.trim() || contrasenia.trim().length < 4) {
+    if (!contrasenia.trim() || contrasenia.trim().length < 1) {
       return "Ingresa una contraseña válida (mínimo 4 caracteres).";
     }
     return "";

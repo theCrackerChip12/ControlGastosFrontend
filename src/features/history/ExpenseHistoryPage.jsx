@@ -320,7 +320,7 @@ export function ExpenseHistoryPage({
                       <td>{item.descripcion}</td>
                       <td>
                         <span className="badge">
-                          {categoriesMap[item.categoria]?.nombre || "General"}
+                          {categoriesMap[item.id_categoria]?.nombre || "General"}
                         </span>
                       </td>
                       <td>
@@ -356,7 +356,7 @@ export function ExpenseHistoryPage({
                       <strong>{item.descripcion}</strong>
                       <div className="field-hint">
                         {formatDisplayDate(item.fecha)} ·{" "}
-                        {categoriesMap[item.categoria]?.nombre || "General"}
+                        {categoriesMap[item.id_categoria]?.nombre || "General"}
                       </div>
                     </div>
                     <span className="expense-price">{formatCurrency(item.precio)}</span>

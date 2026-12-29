@@ -18,8 +18,8 @@ function createEmptyForm() {
     fecha: getTodayISO(),
     descripcion: "",
     precio: "",
-    categoria: "1",
-    unidad: "1",
+    id_categoria: "1",
+    id_unidad: "1",
     cantidad_unidad: "",
     costo_unidad: "",
   };
@@ -57,6 +57,7 @@ export function ExpenseBatchPage({
 
   const handleAddOrUpdateDraft = (e) => {
     e.preventDefault();
+    console.log(form);
     const validation = validateExpenseInput(form);
     if (!validation.isValid) {
       setErrors(validation.errors);
@@ -96,12 +97,12 @@ export function ExpenseBatchPage({
       fecha: item.fecha,
       descripcion: item.descripcion,
       precio: String(item.precio),
-      categoria: String(item.categoria || 1),
-      unidad: String(item.unidad || 1),
+      id_categoria: String(item.id_categoria || 1),
+      id_unidad: String(item.id_unidad || 1),
       cantidad_unidad: item.cantidad_unidad != null ? String(item.cantidad_unidad) : "",
       costo_unidad: item.costo_unidad != null ? String(item.costo_unidad) : "",
     });
-    if (item.cantidad_unidad || item.costo_unidad || (item.categoria && item.categoria !== 1)) {
+    if (item.cantidad_unidad || item.costo_unidad || (item.id_categoria && item.id_categoria !== 1)) {
       setShowDetails(true);
     }
     setErrors({});
@@ -120,6 +121,7 @@ export function ExpenseBatchPage({
     if (!draftItems.length || saving) return;
     setSaving(true);
     try {
+      console.log(draftItems);
       await expensesService.createExpensesBatch(draftItems);
       showToast(
         `Se guardaron ${draftItems.length} gasto(s) por un total de ${formatCurrency(summary.grandTotal)}.`,
@@ -232,8 +234,8 @@ export function ExpenseBatchPage({
                 <select
                   id="exp-cat"
                   className="select"
-                  value={form.categoria}
-                  onChange={(e) => handleFieldChange("categoria", e.target.value)}
+                  value={form.id_categoria}
+                  onChange={(e) => handleFieldChange("id_categoria", e.target.value)}
                 >
                   {categories.map((cat) => (
                     <option key={cat.id} value={cat.id}>
@@ -386,7 +388,7 @@ export function ExpenseBatchPage({
                           <span className="badge badge-warning">Ajustado por unidades</span>
                         )}
                       </td>
-                      <td>{categoriesMap[item.categoria]?.nombre || "General"}</td>
+                      <td>{categoriesMap[item.id_categoria]?.nombre || "General"}</td>
                       <td>
                         {item.cantidad_unidad && item.costo_unidad
                           ? `${item.cantidad_unidad} ${unitsMap[item.unidad]?.abreviatura || "und."} × ${formatCurrency(item.costo_unidad)}`
@@ -429,7 +431,7 @@ export function ExpenseBatchPage({
                       <strong>{item.descripcion}</strong>
                       <div className="field-hint">
                         {formatDisplayDate(item.fecha)} ·{" "}
-                        {categoriesMap[item.categoria]?.nombre || "General"}
+                        {categoriesMap[item.id_categoria]?.nombre || "General"}
                       </div>
                     </div>
                     <span className="expense-price">{formatCurrency(item.precio)}</span>

@@ -12,8 +12,8 @@ export function normalizeServerExpense(raw, index = 0) {
     fecha: normalizeDateISO(raw.fecha),
     descripcion: String(raw.descripcion ?? "").trim(),
     precio: roundMoney(raw.precio),
-    categoria: Number(raw.id_categoria ?? raw.categoria ?? 1),
-    unidad: raw.id_unidad ?? raw.unidad ?? (raw.cantidad_unidad ? 1 : null),
+    id_categoria: Number(raw.id_categoria ?? raw.categoria ?? 1),
+    id_unidad: raw.id_unidad ?? raw.unidad ?? (raw.cantidad_unidad ? 1 : null),
     costo_unidad:
       raw.costo_unidad !== null && raw.costo_unidad !== undefined
         ? roundMoney(raw.costo_unidad)
